@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>爱的五种形状｜20道题测出你给爱的配比</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;background:linear-gradient(180deg,#fff5f7 0%,#ffe8ee 100%);min-height:100vh;color:#333;padding:16px}
+.wrap{max-width:420px;margin:0 auto}
+h1{text-align:center;font-size:26px;color:#e0526f;margin:20px 0 8px}
+.sub{text-align:center;font-size:14px;color:#999;margin-bottom:24px}
+.card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 4px 20px rgba(224,82,111,.08)}
+.q{font-size:18px;font-weight:600;line-height:1.6;margin-bottom:20px}
+.opt{border:1px solid #f0dce0;border-radius:14px;padding:14px 16px;margin-bottom:12px;font-size:15px;line-height:1.5;transition:.2s}
+.opt:active{transform:scale(.98)}
+.opt.sel{border-color:#e0526f;background:#fff0f3;color:#e0526f;font-weight:600}
+.btn{width:100%;border:none;background:linear-gradient(135deg,#ff7a9c,#e0526f);color:#fff;font-size:17px;font-weight:600;padding:16px;border-radius:14px;margin-top:8px}
+.btn:disabled{background:#ddd;color:#999}
+.btn2{width:100%;border:1px solid #e0526f;background:#fff;color:#e0526f;font-size:15px;padding:12px;border-radius:14px;margin-top:10px}
+.prog{height:6px;background:#f5e0e5;border-radius:3px;margin-bottom:20px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7a9c,#e0526f);transition:.3s}
+.pct{font-size:13px;color:#999;text-align:right;margin-bottom:8px}
+.bar{margin-bottom:14px}
+.bar .lb{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.bar .tr{height:10px;background:#f5e0e5;border-radius:5px;overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:5px}
+.res{font-size:32px;font-weight:700;text-align:center;color:#e0526f;margin:16px 0 4px}
+.rsub{text-align:center;font-size:14px;color:#999;margin-bottom:20px}
+.desc{font-size:15px;line-height:1.8;color:#555;background:#fff8f9;border-radius:14px;padding:16px;margin-bottom:16px}
+.copy{background:#fff;border-radius:14px;padding:16px;font-size:14px;line-height:1.7;color:#666;margin-bottom:12px;position:relative}
+.copy b{color:#e0526f}
+.lock{position:absolute;inset:0;background:rgba(255,255,255,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;backdrop-filter:blur(2px)}
+.lock p{font-size:14px;color:#999;margin-bottom:12px}
+.lock button{border:none;background:#e0526f;color:#fff;padding:10px 24px;border-radius:20px;font-size:14px}
+#payBox{display:none;text-align:center;margin-top:16px}
+#payBox img{width:200px;border-radius:12px}
+#payBox p{font-size:13px;color:#999;margin-top:8px}
+.foot{text-align:center;font-size:12px;color:#bbb;margin:20px 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>爱的五种形状</h1>
+<p class="sub">50道题 · 测出你给爱的配比</p >
+
+<!-- 开始页 -->
+<div id="start" class="card">
+<div class="q">你的爱，是给一个人的，<br>还是给很多人的？</div>
+<p style="font-size:14px;color:#666;line-height:1.8;margin-bottom:20px">
+50道选择题，约8分钟。<br>
+测出你的爱在 <b style="color:#e0526f">爱情 / 友情 / 亲情 / 自爱 / 众爱</b> 上的配比，<br>
+以及你最真实的「爱的形状」。
+</p >
+<button class="btn" onclick="start()">开始测试</button>
+</div>
+
+<!-- 答题页 -->
+<div id="quiz" class="card hide">
+<div class="prog"><i id="pg"></i></div>
+<div class="pct" id="pct"></div>
+<div class="q" id="qt"></div>
+<div id="ops"></div>
+<button class="btn" id="next" onclick="next()" disabled>下一题</button>
+</div>
+
+<!-- 结果页 -->
+<div id="result" class="card hide">
+<div class="res" id="rname"></div>
+<div class="rsub" id="rpct"></div>
+<div id="bars"></div>
+<div class="desc" id="rdesc"></div>
+
+<div class="copy" id="copyBox">
+<b>我的爱的形状</b><br>
+主型：<span id="c1"></span><br>
+配比：<span id="c2"></span><br>
+<br>
+我一直以为自己缺爱，<br>
+测完才发现，原来我只是爱得很省。<br>
+<br>
+#爱的五种形状 #心理测试 #自我探索
+<div class="lock" id="lock">
+<p>解锁完整解析报告</p >
+<button onclick="unlock()">9.9元解锁</button>
+</div>
+</div>
+
+<button class="btn" onclick="copyTxt()">复制分享文案</button>
+<button class="btn2" onclick="makePoster()">生成分享海报</button>
+<button class="btn2" onclick="location.reload()">再测一次</button>
+
+<div id="payBox">
+< img src="pay.jpg" alt="收款码" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%23f5f5f5%22/><text x=%22100%22 y=%22100%22 text-anchor=%22middle%22 fill=%22%23999%22>替换pay.jpg</text></svg>'">
+<p>扫码付款后加微信发截图领报告</p >
+</div>
+</div>
+
+<p class="foot">测试结果仅供娱乐参考</p >
+</div>
+
+<canvas id="poster" width="750" height="1200" style="display:none"></canvas>
+
+<script>
+/* ===== 50题题库 ===== */
+const Q=[
+{q:"周末你终于有空了，最想做的事是？",o:[["和喜欢的人待一整天","E"],["约朋友出去疯","F"],["回家陪爸妈吃饭","A"],["一个人安静待着","S"],["去做志愿活动","U"]]},
+{q:"你收到一笔意外的钱，第一反应是？",o:[["给TA买礼物","E"],["请朋友吃顿好的","F"],["给家里添点东西","A"],["奖励自己一直想要的","S"],["捐出去一部分","U"]]},
+{q:"难过的时候
